@@ -7,6 +7,20 @@ import NxtWatchContext from '../../context/NxtWatchContext'
 import Header from '../Header'
 import Sidebar from '../Sidebar'
 import VideoCard from '../VideoCard'
+import {
+  HomeRouteContainer,
+  HomeContent,
+  BannerContainer,
+  BannerLeft,
+  BannerLogo,
+  BannerText,
+  BannerButton,
+  BannerCloseButton,
+  SearchContainer,
+  SearchInput,
+  SearchButton,
+  VideosList,
+} from './styledComponents'
 
 const apiStatusConstants = {
   initial: 'INITIAL',
@@ -136,11 +150,11 @@ class Home extends Component {
     }
 
     return (
-      <ul>
+      <VideosList>
         {videosList.map(video => (
           <VideoCard key={video.id} videoDetails={video} />
         ))}
-      </ul>
+      </VideosList>
     )
   }
 
@@ -163,54 +177,66 @@ class Home extends Component {
     const {bannerVisible, searchInput} = this.state
 
     return (
-      <>
-        <Header />
-        <div data-testid="home">
-          <Sidebar />
-          <div className="home-content">
-            {/* Banner - shown only if bannerVisible */}
-            {bannerVisible && (
-              <div data-testid="banner">
-                <div>
-                  <img
-                    alt="nxt watch logo"
-                    src="https://assets.ccbp.in/frontend/react-js/nxt-watch-logo-light-theme-img.png"
-                  />
-                  <p>Buy Nxt Watch Premium prepaid with UPI</p>
-                  <button type="button">GET IT NOW</button>
-                </div>
-                <button
-                  type="button"
-                  data-testid="close"
-                  onClick={this.onCloseBanner}
-                >
-                  <MdClose />
-                </button>
-              </div>
-            )}
+      <NxtWatchContext.Consumer>
+        {value => {
+          const {isDarkTheme} = value
 
-            {/* Search bar */}
-            <div>
-              <input
-                type="search"
-                value={searchInput}
-                onChange={this.onChangeSearchInput}
-                placeholder="Search"
-              />
-              <button
-                type="button"
-                data-testid="searchButton"
-                onClick={this.onSearchVideos}
-              >
-                <IoMdSearch />
-              </button>
-            </div>
+          return (
+            <>
+              <Header />
+              <HomeRouteContainer data-testid="home">
+                <Sidebar />
+                <HomeContent isDark={isDarkTheme}>
+                  {/* Banner - shown only if bannerVisible */}
+                  {bannerVisible && (
+                    <BannerContainer data-testid="banner">
+                      <BannerLeft>
+                        <BannerLogo
+                          alt="nxt watch logo"
+                          src="https://assets.ccbp.in/frontend/react-js/nxt-watch-logo-light-theme-img.png"
+                        />
+                        <BannerText>
+                          Buy Nxt Watch Premium prepaid with UPI
+                        </BannerText>
+                        <BannerButton type="button">GET IT NOW</BannerButton>
+                      </BannerLeft>
+                      <BannerCloseButton
+                        type="button"
+                        data-testid="close"
+                        onClick={this.onCloseBanner}
+                      >
+                        <MdClose />
+                      </BannerCloseButton>
+                    </BannerContainer>
+                  )}
 
-            {/* Conditional view based on apiStatus */}
-            {this.renderHomeVideos()}
-          </div>
-        </div>
-      </>
+                  {/* Search bar */}
+                  <SearchContainer>
+                    <SearchInput
+                      isDark={isDarkTheme}
+                      type="search"
+                      value={searchInput}
+                      onChange={this.onChangeSearchInput}
+                      placeholder="Search"
+                    />
+                    <SearchButton
+                      type="button"
+                      data-testid="searchButton"
+                      onClick={this.onSearchVideos}
+                      isDark={isDarkTheme}
+                    >
+                      <IoMdSearch />
+                    </SearchButton>
+                  </SearchContainer>
+
+                  {/* Conditional view based on apiStatus */}
+                  {this.renderHomeVideos()}
+                </HomeContent>
+              </HomeRouteContainer>
+            </>
+          )
+        }}
+      </NxtWatchContext.Consumer>
     )
   }
 }

@@ -1,6 +1,14 @@
-import {Link} from 'react-router-dom'
 import {formatDistanceToNow} from 'date-fns'
 import NxtWatchContext from '../../context/NxtWatchContext'
+import {
+  VideoCardItem,
+  CardLink,
+  Thumbnail,
+  CardBottom,
+  ChannelLogo,
+  VideoTitle,
+  VideoMetaText,
+} from './styledComponents'
 
 const VideoCard = props => {
   const {videoDetails} = props
@@ -20,21 +28,23 @@ const VideoCard = props => {
         const publishedTime = formatDistanceToNow(new Date(publishedAt))
 
         return (
-          <li>
-            <Link to={`/videos/${id}`}>
-              <img src={thumbnailUrl} alt="video thumbnail" />
-              <div>
-                <img src={profileImageUrl} alt="channel logo" />
+          <VideoCardItem>
+            <CardLink to={`/videos/${id}`}>
+              <Thumbnail src={thumbnailUrl} alt="video thumbnail" />
+              <CardBottom>
+                <ChannelLogo src={profileImageUrl} alt="channel logo" />
                 <div>
-                  <h1>{title}</h1>
+                  <VideoTitle isDark={isDarkTheme}>{title}</VideoTitle>
                   <div>
-                    <p>{name}</p>
-                    <p>{`${viewCount} views . ${publishedTime} ago`}</p>
+                    <VideoMetaText isDark={isDarkTheme}>{name}</VideoMetaText>
+                    <VideoMetaText
+                      isDark={isDarkTheme}
+                    >{`${viewCount} views . ${publishedTime} ago`}</VideoMetaText>
                   </div>
                 </div>
-              </div>
-            </Link>
-          </li>
+              </CardBottom>
+            </CardLink>
+          </VideoCardItem>
         )
       }}
     </NxtWatchContext.Consumer>

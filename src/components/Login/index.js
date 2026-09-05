@@ -84,13 +84,8 @@ class Login extends Component {
       <NxtWatchContext.Consumer>
         {value => {
           const {isDarkTheme} = value
-          const {
-            showPassword,
-            showErrorMsg,
-            errorMsg,
-            password,
-            username,
-          } = this.state
+          const {showPassword, showErrorMsg, errorMsg, password, username} =
+            this.state
           const inputType = showPassword ? 'text' : 'password'
 
           return (

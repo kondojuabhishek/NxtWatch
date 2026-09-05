@@ -5,6 +5,21 @@ import {BsBrightnessHigh} from 'react-icons/bs'
 import {FaMoon} from 'react-icons/fa'
 import {GiHamburgerMenu} from 'react-icons/gi'
 import {FiLogOut} from 'react-icons/fi'
+import {
+  Navbar,
+  NavContent,
+  HeaderLogo,
+  DesktopMenu,
+  MobileMenu,
+  IconButton,
+  ProfileImg,
+  LogoutButton,
+  PopupContainer,
+  PopupText,
+  PopupButtonsContainer,
+  CancelButton,
+  ConfirmButton,
+} from './styledComponents'
 import NxtWatchContext from '../../context/NxtWatchContext'
 import NavLinks from '../NavLinks'
 
@@ -21,10 +36,10 @@ const Header = props => {
         const {isDarkTheme, toggleTheme} = value
 
         return (
-          <nav className="nav-header">
-            <div className="nav-content">
+          <Navbar isDark={isDarkTheme}>
+            <NavContent>
               <Link to="/">
-                <img
+                <HeaderLogo
                   src={
                     isDarkTheme
                       ? 'https://assets.ccbp.in/frontend/react-js/nxt-watch-logo-dark-theme-img.png'
@@ -34,51 +49,83 @@ const Header = props => {
                 />
               </Link>
               {/* Displayed in the website version */}
-              <div className="nav-menu">
-                <button type="button" data-testid="theme" onClick={toggleTheme}>
+              <DesktopMenu>
+                <IconButton
+                  type="button"
+                  data-testid="theme"
+                  isDark={isDarkTheme}
+                  onClick={toggleTheme}
+                >
                   {isDarkTheme ? <BsBrightnessHigh /> : <FaMoon />}
-                </button>
-                <img
+                </IconButton>
+                <ProfileImg
                   src="https://assets.ccbp.in/frontend/react-js/nxt-watch-profile-img.png"
                   alt="profile"
                 />
-                <Popup modal trigger={<button type="button">Logout</button>}>
+                <Popup
+                  modal
+                  overlayStyle={{backgroundColor: 'rgba(0, 0, 0, 0.7)'}}
+                  contentStyle={{
+                    background: 'none',
+                    border: 'none',
+                    width: 'auto',
+                    padding: 0,
+                  }}
+                  trigger={
+                    <LogoutButton type="button" isDark={isDarkTheme}>
+                      Logout
+                    </LogoutButton>
+                  }
+                >
                   {close => (
-                    <div>
-                      <p>Are you sure you want to logout?</p>
-                      <div>
-                        <button type="button" onClick={() => close()}>
+                    <PopupContainer isDark={isDarkTheme}>
+                      <PopupText isDark={isDarkTheme}>
+                        Are you sure you want to logout?
+                      </PopupText>
+                      <PopupButtonsContainer>
+                        <CancelButton type="button" onClick={() => close()}>
                           Close
-                        </button>
-                        <button type="button" onClick={onClickLogout}>
+                        </CancelButton>
+                        <ConfirmButton type="button" onClick={onClickLogout}>
                           Confirm
-                        </button>
-                      </div>
-                    </div>
+                        </ConfirmButton>
+                      </PopupButtonsContainer>
+                    </PopupContainer>
                   )}
                 </Popup>
-              </div>
+              </DesktopMenu>
               {/* Displayed only in tht mobile version */}
-              <div className="nav-mobile-memu">
-                <button type="button" onClick={toggleTheme}>
+              <MobileMenu>
+                <IconButton
+                  type="button"
+                  onClick={toggleTheme}
+                  isDark={isDarkTheme}
+                >
                   {isDarkTheme ? <BsBrightnessHigh /> : <FaMoon />}
-                </button>
+                </IconButton>
                 <Popup
                   modal
                   trigger={
-                    <button type="button">
+                    <IconButton type="button" isDark={isDarkTheme}>
                       <GiHamburgerMenu />
-                    </button>
+                    </IconButton>
                   }
                 >
                   <NavLinks />
                 </Popup>
                 <Popup
                   modal
+                  overlayStyle={{backgroundColor: 'rgba(0, 0, 0, 0.7)'}}
+                  contentStyle={{
+                    background: 'none',
+                    border: 'none',
+                    width: 'auto',
+                    padding: 0,
+                  }}
                   trigger={
-                    <button type="button">
+                    <IconButton type="button" isDark={isDarkTheme}>
                       <FiLogOut />
-                    </button>
+                    </IconButton>
                   }
                 >
                   {close => (
@@ -95,9 +142,9 @@ const Header = props => {
                     </div>
                   )}
                 </Popup>
-              </div>
-            </div>
-          </nav>
+              </MobileMenu>
+            </NavContent>
+          </Navbar>
         )
       }}
     </NxtWatchContext.Consumer>
