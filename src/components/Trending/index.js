@@ -6,6 +6,14 @@ import NxtWatchContext from '../../context/NxtWatchContext'
 import Header from '../Header'
 import Sidebar from '../Sidebar'
 import VideoCard from '../VideoCard'
+import {
+  TrendingContainer,
+  TrendingContent,
+  RouteBanner,
+  BannerIconCircle,
+  RouteBannerHeading,
+  VideosList,
+} from './styledComponents'
 
 const apiStatusConstants = {
   initial: 'INITIAL',
@@ -104,19 +112,34 @@ class Trending extends Component {
     const {videosList} = this.state
 
     return (
-      <>
-        <div data-testid="banner">
-          <div>
-            <HiFire />
-          </div>
-          <h1>Trending</h1>
-        </div>
-        <ul>
-          {videosList.map(video => (
-            <VideoCard key={video.id} videoDetails={video} />
-          ))}
-        </ul>
-      </>
+      <NxtWatchContext.Consumer>
+        {value => {
+          const {isDarkTheme} = value
+
+          return (
+            <>
+              <RouteBanner data-testid="banner" isDark={isDarkTheme}>
+                <BannerIconCircle isDark={isDarkTheme}>
+                  <HiFire />
+                </BannerIconCircle>
+                <RouteBannerHeading isDark={isDarkTheme}>
+                  Trending
+                </RouteBannerHeading>
+              </RouteBanner>
+              <VideosList>
+                {videosList.map(video => (
+                  <VideoCard
+                    key={video.id}
+                    videoDetails={video}
+                    isDark={isDarkTheme}
+                    layout="horizontal"
+                  />
+                ))}
+              </VideosList>
+            </>
+          )
+        }}
+      </NxtWatchContext.Consumer>
     )
   }
 
@@ -137,13 +160,23 @@ class Trending extends Component {
 
   render() {
     return (
-      <>
-        <Header />
-        <div data-testid="trending">
-          <Sidebar />
-          <div className="trending-content">{this.renderTrendingVideos()}</div>
-        </div>
-      </>
+      <NxtWatchContext.Consumer>
+        {value => {
+          const {isDarkTheme} = value
+
+          return (
+            <>
+              <Header />
+              <TrendingContainer data-testid="trending">
+                <Sidebar />
+                <TrendingContent isDark={isDarkTheme}>
+                  {this.renderTrendingVideos()}
+                </TrendingContent>
+              </TrendingContainer>
+            </>
+          )
+        }}
+      </NxtWatchContext.Consumer>
     )
   }
 }

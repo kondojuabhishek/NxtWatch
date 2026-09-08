@@ -11,7 +11,7 @@ import {
 } from './styledComponents'
 
 const VideoCard = props => {
-  const {videoDetails} = props
+  const {videoDetails, layout} = props
   const {
     id,
     title,
@@ -28,11 +28,18 @@ const VideoCard = props => {
         const publishedTime = formatDistanceToNow(new Date(publishedAt))
 
         return (
-          <VideoCardItem>
-            <CardLink to={`/videos/${id}`}>
-              <Thumbnail src={thumbnailUrl} alt="video thumbnail" />
-              <CardBottom>
-                <ChannelLogo src={profileImageUrl} alt="channel logo" />
+          <VideoCardItem layout={layout}>
+            <CardLink to={`/videos/${id}`} layout={layout}>
+              <Thumbnail
+                src={thumbnailUrl}
+                alt="video thumbnail"
+                layout={layout}
+              />
+              <CardBottom layout={layout}>
+                {layout !== 'horizontal' && (
+                  <ChannelLogo src={profileImageUrl} alt="channel logo" />
+                )}
+
                 <div>
                   <VideoTitle isDark={isDarkTheme}>{title}</VideoTitle>
                   <div>
