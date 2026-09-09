@@ -1,5 +1,11 @@
-import {Link} from 'react-router-dom'
 import NxtWatchContext from '../../context/NxtWatchContext'
+import {
+  GamingCardItem,
+  GamingCardLink,
+  GamingThumbnail,
+  GamingTitle,
+  GamingMeta,
+} from './styledComponents'
 
 const GamingVideoCard = props => {
   const {videoDetails} = props
@@ -7,17 +13,21 @@ const GamingVideoCard = props => {
 
   return (
     <NxtWatchContext.Consumer>
-      {() => (
-        <li>
-          <Link to={`/videos/${id}`}>
-            <img src={thumbnailUrl} alt="video thumbnail" />
-            <div>
-              <h1>{title}</h1>
-              <p>{viewCount} Watching Worldwide</p>
-            </div>
-          </Link>
-        </li>
-      )}
+      {value => {
+        const {isDarkTheme} = value
+
+        return (
+          <GamingCardItem>
+            <GamingCardLink to={`/videos/${id}`}>
+              <GamingThumbnail src={thumbnailUrl} alt="video thumbnail" />
+              <div>
+                <GamingTitle isDark={isDarkTheme}>{title}</GamingTitle>
+                <GamingMeta>{viewCount} Watching Worldwide</GamingMeta>
+              </div>
+            </GamingCardLink>
+          </GamingCardItem>
+        )
+      }}
     </NxtWatchContext.Consumer>
   )
 }

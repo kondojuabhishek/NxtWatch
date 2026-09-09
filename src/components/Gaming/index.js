@@ -6,6 +6,14 @@ import NxtWatchContext from '../../context/NxtWatchContext'
 import Header from '../Header'
 import Sidebar from '../Sidebar'
 import GamingVideoCard from '../GamingVideoCard'
+import {
+  GamingContainer,
+  GamingContent,
+  RouteBanner,
+  BannerIconCircle,
+  RouteBannerHeading,
+  GamingVideosList,
+} from './styledComponents'
 
 const apiStatusConstants = {
   initial: 'INITIAL',
@@ -99,19 +107,34 @@ class Gaming extends Component {
     const {videosList} = this.state
 
     return (
-      <>
-        <div data-testid="banner">
-          <div>
-            <SiYoutubegaming />
-          </div>
-          <h1>Gaming</h1>
-        </div>
-        <ul>
-          {videosList.map(video => (
-            <GamingVideoCard key={video.id} videoDetails={video} />
-          ))}
-        </ul>
-      </>
+      <NxtWatchContext.Consumer>
+        {value => {
+          const {isDarkTheme} = value
+
+          return (
+            <>
+              <RouteBanner data-testid="banner" isDark={isDarkTheme}>
+                <BannerIconCircle isDark={isDarkTheme}>
+                  <SiYoutubegaming />
+                </BannerIconCircle>
+                <RouteBannerHeading isDark={isDarkTheme}>
+                  Gaming
+                </RouteBannerHeading>
+              </RouteBanner>
+              <GamingVideosList>
+                {videosList.map(video => (
+                  <GamingVideoCard
+                    key={video.id}
+                    videoDetails={video}
+                    isDark={isDarkTheme}
+                    layout="horizontal"
+                  />
+                ))}
+              </GamingVideosList>
+            </>
+          )
+        }}
+      </NxtWatchContext.Consumer>
     )
   }
 
@@ -132,13 +155,23 @@ class Gaming extends Component {
 
   render() {
     return (
-      <>
-        <Header />
-        <div data-testid="gaming">
-          <Sidebar />
-          <div className="gaming-content">{this.renderGamingVideos()}</div>
-        </div>
-      </>
+      <NxtWatchContext.Consumer>
+        {value => {
+          const {isDarkTheme} = value
+
+          return (
+            <>
+              <Header />
+              <GamingContainer data-testid="gaming">
+                <Sidebar />
+                <GamingContent isDark={isDarkTheme}>
+                  {this.renderGamingVideos()}
+                </GamingContent>
+              </GamingContainer>
+            </>
+          )
+        }}
+      </NxtWatchContext.Consumer>
     )
   }
 }
