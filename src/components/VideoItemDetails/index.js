@@ -8,6 +8,22 @@ import Loader from 'react-loader-spinner'
 import NxtWatchContext from '../../context/NxtWatchContext'
 import Header from '../Header'
 import Sidebar from '../Sidebar'
+import {
+  PlayerWrapper,
+  DetailsContainer,
+  DetailsTitle,
+  StatsRow,
+  ViewsText,
+  ActionsContainer,
+  ActionButton,
+  Divider,
+  ChannelRow,
+  ChannelImg,
+  ChannelName,
+  SubscriberCount,
+  Description,
+  DetailsContent,
+} from './styledComponents'
 
 const apiStatusConstants = {
   initial: 'INITIAL',
@@ -20,8 +36,6 @@ class VideoItemDetails extends Component {
   state = {
     videoDetails: {},
     apiStatus: apiStatusConstants.initial,
-    isLiked: false,
-    isDisliked: false,
   }
 
   componentDidMount() {
@@ -78,17 +92,28 @@ class VideoItemDetails extends Component {
   }
 
   onClickLike = () => {
-    this.setState(prevState => ({
-      isLiked: !prevState.isLiked,
-      isDisliked: false,
-    }))
+    const {addLikedVideo, removeLikedVideo, likedVideosList} = this.context
+    const {videoDetails} = this.state
+    const {id} = videoDetails
+
+    if (likedVideosList.includes(id)) {
+      removeLikedVideo(id)
+    } else {
+      addLikedVideo(id)
+    }
   }
 
   onClickDislike = () => {
-    this.setState(prevState => ({
-      isDisliked: !prevState.isDisliked,
-      isLiked: false,
-    }))
+    const {addDislikedVideo, removeDislikedVideo, dislikedVideosList} =
+      this.context
+    const {videoDetails} = this.state
+    const {id} = videoDetails
+
+    if (dislikedVideosList.includes(id)) {
+      removeDislikedVideo(id)
+    } else {
+      addDislikedVideo(id)
+    }
   }
 
   onClickRetry = () => {
@@ -129,8 +154,17 @@ class VideoItemDetails extends Component {
   renderSuccessView = () => (
     <NxtWatchContext.Consumer>
       {value => {
-        const {savedVideosList, addVideo, removeVideo, isDarkTheme} = value
-        const {videoDetails, isLiked, isDisliked} = this.state
+        const {
+          savedVideosList,
+          addVideo,
+          removeVideo,
+          isDarkTheme,
+          likedVideosList,
+          dislikedVideosList,
+        } = value
+        const {videoDetails} = this.state
+        const isLiked = likedVideosList.includes(videoDetails.id)
+        const isDisliked = dislikedVideosList.includes(videoDetails.id)
         const {
           title,
           videoUrl,
@@ -155,36 +189,53 @@ class VideoItemDetails extends Component {
         const saveButtonText = isSaved ? 'Saved' : 'Save'
 
         return (
-          <div>
+          <PlayerWrapper>
             <ReactPlayer url={videoUrl} controls width="100%" />
-            <h1>{title}</h1>
-            <div>
-              <p>
+            <DetailsTitle isDark={isDarkTheme}>{title}</DetailsTitle>
+            <StatsRow>
+              <ViewsText isDark={isDarkTheme}>
                 {viewCount} views . {formatDistanceToNow(new Date(publishedAt))}{' '}
                 ago
-              </p>
-              <div>
-                <button type="button" onClick={this.onClickLike}>
+              </ViewsText>
+              <ActionsContainer>
+                <ActionButton
+                  type="button"
+                  onClick={this.onClickLike}
+                  isDark={isDarkTheme}
+                  isActive={isLiked}
+                >
                   <AiOutlineLike /> Like
-                </button>
-                <button type="button" onClick={this.onClickDislike}>
+                </ActionButton>
+                <ActionButton
+                  type="button"
+                  onClick={this.onClickDislike}
+                  isDark={isDarkTheme}
+                  isActive={isDisliked}
+                >
                   <AiOutlineDislike /> Dislike
-                </button>
-                <button type="button" onClick={onClickSave}>
+                </ActionButton>
+                <ActionButton
+                  type="button"
+                  onClick={onClickSave}
+                  isDark={isDarkTheme}
+                  isActive={isSaved}
+                >
                   <MdPlaylistAdd /> {saveButtonText}
-                </button>
-              </div>
-            </div>
-            <hr />
-            <div>
-              <img src={profileImageUrl} alt="channel logo" />
+                </ActionButton>
+              </ActionsContainer>
+            </StatsRow>
+            <Divider isDark={isDarkTheme} />
+            <ChannelRow>
+              <ChannelImg src={profileImageUrl} alt="channel logo" />
               <div>
-                <p>{name}</p>
-                <p>{subscriberCount} subscribers</p>
-                <p>{description}</p>
+                <ChannelName isDark={isDarkTheme}>{name}</ChannelName>
+                <SubscriberCount isDark={isDarkTheme}>
+                  {subscriberCount} subscribers
+                </SubscriberCount>
+                <Description isDark={isDarkTheme}>{description}</Description>
               </div>
-            </div>
-          </div>
+            </ChannelRow>
+          </PlayerWrapper>
         )
       }}
     </NxtWatchContext.Consumer>
@@ -207,15 +258,27 @@ class VideoItemDetails extends Component {
 
   render() {
     return (
-      <>
-        <Header />
-        <div data-testid="videoItemDetails">
-          <Sidebar />
-          <div className="video-content">{this.renderVideoDetails()}</div>
-        </div>
-      </>
+      <NxtWatchContext.Consumer>
+        {value => {
+          const {isDarkTheme} = value
+
+          return (
+            <>
+              <Header />
+              <DetailsContainer data-testid="videoItemDetails">
+                <Sidebar />
+                <DetailsContent isDark={isDarkTheme}>
+                  {this.renderVideoDetails()}
+                </DetailsContent>
+              </DetailsContainer>
+            </>
+          )
+        }}
+      </NxtWatchContext.Consumer>
     )
   }
 }
+
+VideoItemDetails.contextType = NxtWatchContext
 
 export default VideoItemDetails

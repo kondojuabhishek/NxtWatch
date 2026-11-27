@@ -17,11 +17,43 @@ class App extends Component {
   state = {
     isDarkTheme: false,
     savedVideosList: [],
+    likedVideosList: [],
+    dislikedVideosList: [],
   }
 
   toggleTheme = () => {
     this.setState(prevState => ({
       isDarkTheme: !prevState.isDarkTheme,
+    }))
+  }
+
+  addLikedVideo = videoId => {
+    this.setState(prevState => ({
+      likedVideosList: [...prevState.likedVideosList, videoId],
+      dislikedVideosList: prevState.dislikedVideosList.filter(
+        id => id !== videoId,
+      ),
+    }))
+  }
+
+  removeLikedVideo = videoId => {
+    this.setState(prevState => ({
+      likedVideosList: prevState.likedVideosList.filter(id => id !== videoId),
+    }))
+  }
+
+  addDislikedVideo = videoId => {
+    this.setState(prevState => ({
+      dislikedVideosList: [...prevState.dislikedVideosList, videoId],
+      likedVideosList: prevState.likedVideosList.filter(id => id !== videoId),
+    }))
+  }
+
+  removeDislikedVideo = videoId => {
+    this.setState(prevState => ({
+      dislikedVideosList: prevState.dislikedVideosList.filter(
+        id => id !== videoId,
+      ),
     }))
   }
 
@@ -38,7 +70,8 @@ class App extends Component {
   }
 
   render() {
-    const {isDarkTheme, savedVideosList} = this.state
+    const {isDarkTheme, savedVideosList, dislikedVideosList, likedVideosList} =
+      this.state
 
     return (
       <NxtWatchContext.Provider
@@ -46,6 +79,12 @@ class App extends Component {
           isDarkTheme,
           toggleTheme: this.toggleTheme,
           savedVideosList,
+          likedVideosList,
+          dislikedVideosList,
+          addLikedVideo: this.addLikedVideo,
+          removeLikedVideo: this.removeLikedVideo,
+          addDislikedVideo: this.addDislikedVideo,
+          removeDislikedVideo: this.removeDislikedVideo,
           addVideo: this.addVideo,
           removeVideo: this.removeVideo,
         }}

@@ -13,7 +13,7 @@ export const RouteBanner = styled.div`
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 20px 24px;
+  padding: 20px 5%;
   background-color: ${p => (p.isDark ? '#181818' : '#f1f1f1')};
 `
 export const BannerIconCircle = styled.div`
