@@ -18,10 +18,12 @@ import {
   ActionButton,
   Divider,
   ChannelRow,
+  ChannelContent,
   ChannelImg,
   ChannelName,
   SubscriberCount,
-  Description,
+  DesktopDescription,
+  MobileDescription,
   DetailsContent,
 } from './styledComponents'
 
@@ -226,14 +228,21 @@ class VideoItemDetails extends Component {
             </StatsRow>
             <Divider isDark={isDarkTheme} />
             <ChannelRow>
-              <ChannelImg src={profileImageUrl} alt="channel logo" />
-              <div>
-                <ChannelName isDark={isDarkTheme}>{name}</ChannelName>
-                <SubscriberCount isDark={isDarkTheme}>
-                  {subscriberCount} subscribers
-                </SubscriberCount>
-                <Description isDark={isDarkTheme}>{description}</Description>
-              </div>
+              <ChannelContent>
+                <ChannelImg src={profileImageUrl} alt="channel logo" />
+                <div>
+                  <ChannelName isDark={isDarkTheme}>{name}</ChannelName>
+                  <SubscriberCount isDark={isDarkTheme}>
+                    {subscriberCount} subscribers
+                  </SubscriberCount>
+                  <DesktopDescription isDark={isDarkTheme}>
+                    {description}
+                  </DesktopDescription>
+                </div>
+              </ChannelContent>
+              <MobileDescription isDark={isDarkTheme}>
+                {description}
+              </MobileDescription>
             </ChannelRow>
           </PlayerWrapper>
         )

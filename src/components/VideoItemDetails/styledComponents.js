@@ -49,6 +49,11 @@ export const Divider = styled.hr`
 `
 export const ChannelRow = styled.div`
   display: flex;
+  flex-direction: column;
+  gap: 16px;
+`
+export const ChannelContent = styled.div`
+  display: flex;
   gap: 16px;
 `
 export const ChannelImg = styled.img`
@@ -69,4 +74,20 @@ export const Description = styled.p`
   font-size: 14px;
   line-height: 1.6;
   color: ${p => (p.isDark ? '#f1f1f1' : '#475569')};
+`
+export const DesktopDescription = styled(Description)`
+  display: none;
+
+  @media screen and (min-width: 768px) {
+    display: block;
+  }
+`
+
+export const MobileDescription = styled(Description)`
+  display: block;
+
+  @media screen and (min-width: 768px) {
+    display: none;
+    font-weight: 500px;
+  }
 `
